@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokémon Card Collection Value Estimator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Pokémon Card Collection Value Estimator</h1>
+            <p>Upload a video of your Pokémon cards to estimate their total value</p>
+        </header>
+
+        <main>
+            <!-- Upload Section -->
+            <section id="upload-section" class="card">
+                <h2>Upload Your Video</h2>
+                <form id="upload-form" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <label for="video-input">Video File (MP4, AVI, MOV, MKV)</label>
+                        <input type="file" id="video-input" name="video" accept="video/*" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="api-key-input">API Key (Optional - for higher rate limits)</label>
+                        <input type="text" id="api-key-input" name="api_key" placeholder="Your Pokémon TCG API key">
+                        <small>Get a free API key at <a href="https://dev.pokemontcg.io" target="_blank">dev.pokemontcg.io</a></small>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Upload and Process</button>
+                </form>
+
+                <div id="upload-tips" class="tips">
+                    <h3>Tips for Best Results:</h3>
+                    <ul>
+                        <li>Use good lighting</li>
+                        <li>Hold camera steady</li>
+                        <li>Use a contrasting background (white surface recommended)</li>
+                        <li>Show each card clearly for 1-2 seconds</li>
+                        <li>Keep cards straight and flat</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Processing Section -->
+            <section id="processing-section" class="card hidden">
+                <h2>Processing Your Video</h2>
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div id="progress-fill" class="progress-fill"></div>
+                    </div>
+                    <div id="progress-text" class="progress-text">0%</div>
+                </div>
+                <div id="status-text" class="status-text">Starting...</div>
+                <div id="cards-detected" class="cards-detected">Cards Detected: 0</div>
+            </section>
+
+            <!-- Results Section -->
+            <section id="results-section" class="card hidden">
+                <h2>Collection Summary</h2>
+
+                <div class="summary-grid">
+                    <div class="summary-item">
+                        <div class="summary-label">Total Cards</div>
+                        <div id="total-cards" class="summary-value">0</div>
+                    </div>
+                    <div class="summary-item highlight">
+                        <div class="summary-label">Total Value</div>
+                        <div id="total-value" class="summary-value">$0.00</div>
+                    </div>
+                    <div class="summary-item">
+                        <div class="summary-label">Average Value</div>
+                        <div id="average-value" class="summary-value">$0.00</div>
+                    </div>
+                </div>
+
+                <div class="results-tabs">
+                    <button class="tab-btn active" data-tab="valuable">Most Valuable</button>
+                    <button class="tab-btn" data-tab="sets">By Set</button>
+                    <button class="tab-btn" data-tab="all">All Cards</button>
+                </div>
+
+                <div id="valuable-tab" class="tab-content active">
+                    <h3>Most Valuable Cards</h3>
+                    <div id="valuable-cards" class="card-list"></div>
+                </div>
+
+                <div id="sets-tab" class="tab-content">
+                    <h3>Value by Set</h3>
+                    <div id="sets-list" class="sets-list"></div>
+                </div>
+
+                <div id="all-tab" class="tab-content">
+                    <h3>All Detected Cards</h3>
+                    <div id="all-cards" class="card-list"></div>
+                </div>
+
+                <button id="new-analysis-btn" class="btn btn-secondary">Analyze Another Video</button>
+            </section>
+
+            <!-- Error Section -->
+            <section id="error-section" class="card hidden error">
+                <h2>Error</h2>
+                <p id="error-message"></p>
+                <button id="try-again-btn" class="btn btn-secondary">Try Again</button>
+            </section>
+        </main>
+
+        <footer>
+            <p>Powered by <a href="https://pokemontcg.io" target="_blank">Pokémon TCG API</a></p>
+            <p>Pricing data from TCGPlayer and other sources</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
